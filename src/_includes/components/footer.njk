@@ -8,9 +8,9 @@
       </div>
     </div>
     <nav class="foot-legal" aria-label="{{ strings.footer.legalNav }}">
-      <a href="{{ (loc | absPageUrl(domains, 'privacy')) or (loc.buildPath ~ 'privacy/') }}">{{ strings.footer.privacy }}</a>
-      <a href="{{ (loc | absPageUrl(domains, 'accessibility')) or (loc.buildPath ~ 'accessibility/') }}">{{ strings.footer.accessibility }}</a>
-      <a href="{{ (loc | absPageUrl(domains, 'terms')) or (loc.buildPath ~ 'terms/') }}">{{ strings.footer.terms }}</a>
+      <a href="{{ (loc | absPageUrl(domains, 'privacy')) if build.indexable else (loc.buildPath ~ 'privacy/') }}">{{ strings.footer.privacy }}</a>
+      <a href="{{ (loc | absPageUrl(domains, 'accessibility')) if build.indexable else (loc.buildPath ~ 'accessibility/') }}">{{ strings.footer.accessibility }}</a>
+      <a href="{{ (loc | absPageUrl(domains, 'terms')) if build.indexable else (loc.buildPath ~ 'terms/') }}">{{ strings.footer.terms }}</a>
     </nav>
     <div class="foot-contact">
       {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
@@ -18,7 +18,7 @@
     </div>
     <div class="foot-bottom">
       <nav class="foot-langs" aria-label="{{ strings.nav.language }}">
-        {% for l in locales %}{% if l.ready %}{% set localPage = l.buildPath ~ (pageSlug ~ '/' if pageSlug else '') %}<a href="{{ (l | absPageUrl(domains, pageSlug or '')) or localPage }}" data-preview-href="{{ localPage }}" lang="{{ l.code }}" hreflang="{{ l.hreflang }}"{% if l.code == loc.code %} aria-current="page"{% endif %}>{{ l.endonym }}</a>{% endif %}{% endfor %}
+        {% for l in locales %}{% if l.ready %}{% set localPage = l.buildPath ~ (pageSlug ~ '/' if pageSlug else '') %}<a href="{{ (l | absPageUrl(domains, pageSlug or '')) if build.indexable else localPage }}" data-preview-href="{{ localPage }}" lang="{{ l.code }}" hreflang="{{ l.hreflang }}"{% if l.code == loc.code %} aria-current="page"{% endif %}>{{ l.endonym }}</a>{% endif %}{% endfor %}
       </nav>
       <p class="xs">© 2026 {{ site.brand }}. {{ strings.footer.rights }}</p>
     </div>

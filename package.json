@@ -8,12 +8,12 @@
   },
   "scripts": {
     "build": "eleventy",
-    "dev": "eleventy --serve --port=8080",
     "check:urls": "node scripts/verify-urls.mjs",
     "check:i18n": "node scripts/validate-i18n.mjs",
     "check:hostmap": "node scripts/verify-host-map.mjs",
     "check:surface": "node scripts/verify-publication-surface.mjs",
-    "check": "npm run check:i18n && npm run check:hostmap && npm run check:surface && npm run build && npm run check:urls"
+    "check": "npm run check:i18n && npm run check:hostmap && npm run check:surface && npm run build && npm run check:urls",
+    "dev:eleventy": "eleventy --serve --port=8080"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"

@@ -49,8 +49,8 @@ const projects = [
     focal: [0.5, 0.12],
     source: { repo: "mplus770-ui/sadafronia-website", ref: "main" },
     media: {
-      card:     { avif: "/assets/work/sadafronia-card.avif",      webp: "/assets/work/sadafronia-card.webp" },
-      card2x:   { avif: "/assets/work/sadafronia-card@2x.avif",   webp: "/assets/work/sadafronia-card@2x.webp" },
+      card:     { avif: "/assets/work/sadafronia-pour-card.avif",      webp: "/assets/work/sadafronia-pour-card.webp" },
+      card2x:   { avif: "/assets/work/sadafronia-pour-card@2x.avif",   webp: "/assets/work/sadafronia-pour-card@2x.webp" },
       mobile:   { avif: "/assets/work/sadafronia-mobile.avif",    webp: "/assets/work/sadafronia-mobile.webp" },
       mobile2x: { avif: "/assets/work/sadafronia-mobile@2x.avif", webp: "/assets/work/sadafronia-mobile@2x.webp" },
     },
@@ -103,8 +103,8 @@ const projects = [
     focal: [0.5, 0.22],
     source: { repo: "mplus770-ui/yayin-magazine-v01", ref: "main" },
     media: {
-      card:     { avif: "/assets/work/yayin-card.avif",      webp: "/assets/work/yayin-card.webp" },
-      card2x:   { avif: "/assets/work/yayin-card@2x.avif",   webp: "/assets/work/yayin-card@2x.webp" },
+      card:     { avif: "/assets/work/yayin-issue01-reader-card.avif",      webp: "/assets/work/yayin-issue01-reader-card.webp" },
+      card2x:   { avif: "/assets/work/yayin-issue01-reader-card@2x.avif",   webp: "/assets/work/yayin-issue01-reader-card@2x.webp" },
       mobile:   { avif: "/assets/work/yayin-mobile.avif",    webp: "/assets/work/yayin-mobile.webp" },
       mobile2x: { avif: "/assets/work/yayin-mobile@2x.avif", webp: "/assets/work/yayin-mobile@2x.webp" },
     },

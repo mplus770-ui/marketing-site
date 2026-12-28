@@ -1,26 +1,18 @@
-{# ── Continuous work showcase ───────────────────────────────────────────────
-   Desktop: one CSS-animated track. The visual loop is seamless because the
-   track holds the real list plus ONE aria-hidden duplicate, and the animation
-   translates by exactly -50% (or +50% in RTL) — it resets on an identical
-   frame, so there is no jump.
-
-   The duplicate exists only for the eye: it is aria-hidden, its links are
-   tabindex="-1", and assistive technology therefore hears each project once.
-
-   Mobile uses the same continuous motion at a slightly quicker duration.
-   Pointer contact pauses immediately; reduced-motion turns it into a manual
-   scrollable row and removes the decorative duplicate. #}
 {% set shown = projects | visible %}
 {% if shown.length %}
-<div class="showcase" data-showcase>
-  <div class="showcase-track" data-showcase-track>
-    <ul class="showcase-list" aria-label="{{ strings.work.carousel }}">
-      {% for p in shown %}{% set clone = false %}{% include "components/showcase-card.njk" %}{% endfor %}
-    </ul>
-    {# Visual duplicate. Hidden from assistive technology and from the tab order. #}
-    <ul class="showcase-list" aria-hidden="true" data-showcase-clone>
-      {% for p in shown %}{% set clone = true %}{% include "components/showcase-card.njk" %}{% endfor %}
-    </ul>
+<div class="depth-carousel wide" data-depth-carousel aria-label="{{ strings.work.carousel }}">
+  <ul class="depth-stage" data-depth-stage>
+    {% for p in shown %}{% set clone = false %}{% include "components/showcase-card.njk" %}{% endfor %}
+  </ul>
+  <div class="depth-controls" data-depth-controls hidden>
+    <button class="depth-arrow" type="button" data-depth-prev aria-label="{{ strings.work.prev }}"><span aria-hidden="true">‹</span></button>
+    <div class="depth-dots" aria-label="{{ strings.work.carousel }}">
+    {% for p in shown %}<button type="button" data-depth-index="{{ loop.index0 }}" aria-label="{{ p.name }}" {% if loop.first %}aria-current="true"{% endif %}></button>{% endfor %}
+    </div>
+    <button class="depth-arrow" type="button" data-depth-next aria-label="{{ strings.work.next }}"><span aria-hidden="true">›</span></button>
+    <button type="button" class="motion-control" data-depth-toggle data-play="{{ strings.work.playMotion }}" data-pause="{{ strings.work.pauseMotion }}" aria-label="{{ strings.work.pauseMotion }}"><span aria-hidden="true">Ⅱ</span></button>
   </div>
+  <div class="depth-progress" aria-hidden="true"><i></i></div>
+  <p class="vh" data-depth-live aria-live="polite"></p>
 </div>
 {% endif %}

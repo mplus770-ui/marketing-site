@@ -9,7 +9,7 @@ export default function (eleventyConfig) {
   // Review evidence remains available on branch previews, but is never copied
   // into a production build. This removes ~37 MB of obsolete concepts and QA
   // captures from the public artefact without deleting the review record.
-  if (process.env.VERCEL_ENV !== "production") {
+  if (process.env.ZOHAR_INCLUDE_OLD_REVIEWS === "yes") {
     eleventyConfig.addPassthroughCopy({ "public/concept-gate2": "concept-gate2" });
     eleventyConfig.addPassthroughCopy({ "public/review-gate3": "review-gate3" });
     eleventyConfig.addPassthroughCopy({ "public/hero-motion-review": "hero-motion-review" });
@@ -135,7 +135,7 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", async () => {
     const { default: projects } = await import("./src/_data/projects.js");
     const dir = "src/styles";
-    const order = ["tokens.css", "reset.css", "base.css", "components.css", "rtl.css"];
+    const order = ["tokens.css", "reset.css", "base.css", "components.css", "rtl.css", "studio-preview.css"];
     let css = order.map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 
     // Per-project focal crops. These used to be an inline style attribute,

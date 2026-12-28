@@ -24,89 +24,79 @@ schemaEnabled: true
 </section>
 {% else %}
 
-{# ══ 2 · HERO ══ #}
-<section class="hero">
-  {% include "components/hero-motion.njk" %}
-  <div class="wide hero-inner">
-    <div class="hero-copy">
-      <p class="hero-eyebrow label">{{ strings.hero.eyebrow }}</p>
-      <h1 class="d1">{{ strings.hero.h1a }}<br>{{ strings.hero.h1b }}</h1>
-      <p class="promise">{{ strings.hero.promise }}</p>
-      <p class="lead">{{ strings.hero.lead }}</p>
-      {# WhatsApp is the only conversion that actually works today, so it is
-         the primary action. The brief is a preview and reads as a link. #}
-      <div class="hero-ctas">
+{# Shared responsive hero: actual project captures, lightweight CSS depth. #}
+<section class="studio-hero" data-studio-hero>
+  <div class="studio-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wide studio-hero-grid">
+    <div class="studio-copy">
+      <p class="studio-eyebrow">{{ strings.hero.eyebrow }}</p>
+      <h1><span>{{ strings.hero.h1a }}</span><span>{{ strings.hero.h1b }}</span></h1>
+      <p class="studio-lead">{{ strings.hero.lead }}</p>
+      <div class="studio-actions">
         {% set wa = site.whatsapp | waLink(strings.contact.waPrefill) %}
-        {% if wa %}
-          <a class="btn btn-primary btn-lg" href="{{ wa }}" rel="noopener">
-            <svg width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>{{ strings.hero.ctaPrimary }}</a>
-        {% else %}
-          <span class="inert u-inert-lg">
-            <svg width="19" height="19" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-            {{ strings.hero.ctaPrimary }} — {{ strings.brief.unavailable }}</span>
-        {% endif %}
-        <a class="hero-brief-link" href="#brief">{{ strings.hero.ctaSecondary }}</a>
+        {% if wa %}<a class="btn btn-primary btn-lg" href="{{ wa }}" rel="noopener"><svg width="19" height="19" aria-hidden="true"><use href="#i-wa"/></svg>{{ strings.hero.ctaPrimary }}</a>{% endif %}
+        <a class="btn btn-ghost btn-lg" href="#work">{{ strings.hero.ctaSecondary }}</a>
       </div>
-      <p class="hero-reassure">
-        <span>{{ strings.hero.reassure1 }}</span><span aria-hidden="true">·</span>
-        <span>{{ strings.hero.reassure2 }}</span><span aria-hidden="true">·</span>
-        <span>{{ strings.hero.reassure3 }}</span>
-      </p>
+      <ul class="studio-proof">
+        {% for key in ["reassure1","reassure2","reassure3"] %}
+        <li><svg width="17" height="17" aria-hidden="true"><use href="#i-check"/></svg>{{ strings.hero[key] }}</li>
+        {% endfor %}
+      </ul>
     </div>
-
-    {# The stage is decorative, so the honest description of what it shows has
-       to be readable text, not an alt attribute on a background layer. #}
-    <div class="hero-foot">
-      <button class="hero-motion-btn" type="button" data-motion-toggle hidden
-              aria-label="{{ strings.hero.motionPause }}"
-              data-label-play="{{ strings.hero.motionPlay }}"
-              data-label-pause="{{ strings.hero.motionPause }}"
-              data-label-replay="{{ strings.hero.motionReplay }}">
-        <svg class="mi-pause" width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
-          <rect x="3" y="2" width="3.2" height="11" rx="1.1" fill="currentColor"/>
-          <rect x="8.8" y="2" width="3.2" height="11" rx="1.1" fill="currentColor"/></svg>
-        <svg class="mi-play" width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
-          <path d="M4 2.6 12.4 7.5 4 12.4Z" fill="currentColor"/></svg>
-      </button>
-      <p class="hero-caption"><span class="hero-caption-chip">{{ strings.hero.demoLabel }}</span>{{ strings.hero.demoCaption }}</p>
-    </div>
+    <figure class="studio-visual">
+      <div class="studio-stage" aria-hidden="true">
+        <div class="studio-aura"></div>
+        <div class="studio-orbit studio-orbit-a"></div><div class="studio-orbit studio-orbit-b"></div>
+        <div class="studio-flares"></div>
+        {% set heroProjects = [
+          {id:"sadafronia", name:"Sadafronia", desktop:"sadafronia-vineyard", phone:"sadafronia-pour-phone.avif", highWidth:1280},
+          {id:"better-world", name:"Better World", desktop:"better-world", phone:"better-world-full-phone.avif", highWidth:1600},
+          {id:"urban-fashion-store", name:"Urban Fashion", desktop:"urban-fashion-store", phone:"urban-fashion-portrait-preview.avif", highWidth:1600},
+          {id:"zohar-crm", name:"ZOHAR", desktop:"zohar-crm", phone:"zohar-crm-portrait-preview.avif", highWidth:1600},
+          {id:"yayin", name:"YAYIN", desktop:"yayin-issue01-reader", phone:"yayin-issue01-reader-phone.avif", highWidth:1600}
+        ] %}
+        <div class="studio-float">
+          {% for project in heroProjects %}
+          <div class="studio-device studio-orbital-card" data-orbit-card="{{ project.id }}" data-orbit-slot="{{ loop.index0 }}" style="--studio-angle:{{ loop.index0 * 360 / (heroProjects | length) }}deg">
+            <img src="/assets/work/{{ project.desktop }}-card.avif" srcset="/assets/work/{{ project.desktop }}-card.avif 800w, /assets/work/{{ project.desktop }}-card@2x.avif {{ project.highWidth }}w" sizes="(max-width: 480px) 72vw, (max-width: 900px) 72vw, 42vw" alt="" width="800" height="500" decoding="async" fetchpriority="{% if loop.first %}high{% else %}low{% endif %}">
+          </div>
+          {% endfor %}
+          <div class="studio-phone" data-hero-screens data-scene="0"><div class="studio-screen-stack">
+            {% for project in heroProjects %}
+            <img {% if loop.first %}src{% else %}data-src{% endif %}="/assets/work/{{ project.phone }}" alt="" width="374" height="844" decoding="async" fetchpriority="low">
+            {% endfor %}
+          </div></div>
+        </div>
+      </div>
+      <figcaption>
+        {{ strings.hero.demoCaption }}
+        <span class="studio-orbit-select" data-orbit-select hidden>
+          {% for project in heroProjects %}
+          <button type="button" data-hero-select="{{ loop.index0 }}" aria-label="{{ project.name }}" title="{{ project.name }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"></button>
+          {% endfor %}
+        </span>
+        <button type="button" class="motion-control" data-studio-motion data-play="{{ strings.hero.motionPlay }}" data-pause="{{ strings.hero.motionPause }}" aria-label="{{ strings.hero.motionPause }}" hidden><span aria-hidden="true">Ⅱ</span></button>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-{# ══ 4 · METHOD ══ #}
-<section class="sec" id="method">
+{# ══ 7 · SELECTED WORK ══ #}
+<section class="sec" id="work">
   <div class="wide">
-    <div class="sec-head edge">
-      <p class="label">{{ strings.pillars.label }}</p>
-      <h2 class="d2">{{ strings.pillars.heading }}</h2>
-      <p class="lead">{{ strings.pillars.lead }}</p>
-    </div>
-    <p class="governing"><b>{{ strings.pillars.governing }}</b></p>
-    <div class="legend">
-      <span class="chip chip-now">{{ strings.pillars.statusNow }}</span>
-      <span class="chip chip-found">{{ strings.pillars.statusFoundation }}</span>
-      <span class="chip chip-dev">{{ strings.pillars.statusDevelopment }}</span>
-      <span class="chip chip-vision">{{ strings.pillars.statusVision }}</span>
-    </div>
-    <div class="pillars">
-      {% for p in offer.pillars %}
-      {% set s = strings.pillars[p.id] %}
-      <article class="pillar">
-        <p class="pillar-n">0{{ loop.index }}</p>
-        <h3 class="d3">{{ s.title }}</h3>
-        <p class="pillar-status">
-          {% if p.status == "now" %}<span class="chip chip-now">{{ strings.pillars.statusNow }}</span>
-          {% elif p.status == "foundation" %}<span class="chip chip-found">{{ strings.pillars.statusFoundation }}</span>
-          {% elif p.status == "development" %}<span class="chip chip-dev">{{ strings.pillars.statusDevelopment }}</span>
-          {% else %}<span class="chip chip-vision">{{ strings.pillars.statusVision }}</span>{% endif %}
-        </p>
-        <p>{{ s.body }}</p>
-        {% if s.note %}<p class="pillar-note">{{ s.note }}</p>{% endif %}
-      </article>
-      {% endfor %}
+    <div class="sec-head edge sec-head-split">
+      <div class="u-measure">
+        <p class="label">{{ strings.work.label }}</p>
+        <h2 class="d2">{{ strings.work.heading }}</h2>
+        <p class="lead u-lead-gap">{{ strings.work.lead }}</p>
+      </div>
+
     </div>
   </div>
+  {% include "components/showcase.njk" %}
 </section>
+
+{% include "components/experience.njk" %}
 
 {# ══ 5 · COMMERCIAL OFFER ══
    Two distinct services that can be commissioned today. Each starting figure
@@ -119,8 +109,25 @@ schemaEnabled: true
     </div>
 
     <div class="offer-grid">
-    <div class="panel panel-now offer-lead">
-      <span class="chip chip-now">{{ strings.pillars.statusNow }}</span>
+    <div class="panel panel-now offer-lead offer-basic">
+      <h3 class="d3">{{ strings.offer.basicName }}</h3>
+      <p class="lead offer-lead-line">{{ strings.offer.basicLead }}</p>
+      {% set priceParts = strings.offer.startAt.split("{price}") %}
+      <div class="price-block">
+        <p class="price"><span class="price-label">{{ priceParts[0] }}</span><span class="price-amount"><bdi>₪{{ offer.basic.from | num(loc.code) }}</bdi></span>{% if priceParts[1] %}<span class="price-label">{{ priceParts[1] }}</span>{% endif %}</p>
+      </div>
+      <ul class="inc">
+        {% for k in offer.basic.includes %}
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>{{ strings.offer.basicInc[k] }}</li>
+        {% endfor %}
+        {% for k in ["oneLanguage","responsive","ownership"] %}
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>{{ strings.offer.inc[k] }}</li>
+        {% endfor %}
+      </ul>
+      <p class="sm offer-qualifier">{{ strings.offer.basicNote }}</p>
+      <div class="offer-actions"><a class="btn btn-ghost" href="#brief">{{ strings.nav.cta }}</a></div>
+    </div>
+    <div class="panel panel-now offer-lead offer-premium">
       <h3 class="d3">{{ strings.offer.entryName }}</h3>
       <p class="lead offer-lead-line">{{ strings.offer.dfyLead }}</p>
 
@@ -131,6 +138,7 @@ schemaEnabled: true
          string: no whitespace is added between the parts. #}
       <div class="price-block">
         <p class="price">{% if priceParts[0] %}<span class="price-label">{{ priceParts[0] }}</span>{% endif %}<span class="price-amount"><bdi>₪{{ offer.entry.from | num(loc.code) }}</bdi></span>{% if priceParts[1] %}<span class="price-label">{{ priceParts[1] }}</span>{% endif %}</p>
+        <p class="hosting-highlight"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>{{ strings.offer.hostingHighlight }}</p>
         <p class="sm offer-note">{{ strings.offer.qualifier }}</p>
       </div>
       {% endif %}
@@ -156,7 +164,6 @@ schemaEnabled: true
     </div>
 
     <div class="panel panel-now offer-lead offer-crm" id="crm-offer">
-      <span class="chip chip-now">{{ strings.offer.crmStatus }}</span>
       <h3 class="d3">{{ strings.offer.crmName }}</h3>
       <p class="lead offer-lead-line">{{ strings.offer.crmLead }}</p>
 
@@ -195,18 +202,51 @@ schemaEnabled: true
       </div>
     </aside>
 
-    <aside class="roadmap-band" aria-label="{{ strings.offer.futureName }}">
-      <span class="chip chip-dev">{{ strings.offer.futureStatus }}</span>
-      <div>
-        <p class="roadmap-band-name">{{ strings.offer.futureName }}</p>
-        <p class="xs">{{ strings.offer.futureBody }} {{ strings.offer.futureNote }}</p>
-      </div>
-    </aside>
+
+  </div>
+</section>
+
+{# ══ 4 · METHOD ══ #}
+<section class="sec studio-landscape" id="method">
+  <div class="wide">
+    <div class="sec-head edge">
+      <p class="label">{{ strings.pillars.label }}</p>
+      <h2 class="d2">{{ strings.pillars.heading }}</h2>
+      <p class="lead">{{ strings.pillars.lead }}</p>
+    </div>
+    <picture class="studio-landscape-art" aria-hidden="true">
+      <source type="image/avif" srcset="/assets/atmosphere/coastal-studio-small.avif 800w, /assets/atmosphere/coastal-studio.avif 1600w" sizes="100vw">
+      <img src="/assets/atmosphere/coastal-studio.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low">
+    </picture>
+    <p class="governing"><b>{{ strings.pillars.governing }}</b></p>
+    <div class="legend">
+      <span class="chip chip-now">{{ strings.pillars.statusNow }}</span>
+      <span class="chip chip-found">{{ strings.pillars.statusFoundation }}</span>
+      <span class="chip chip-dev">{{ strings.pillars.statusDevelopment }}</span>
+      <span class="chip chip-vision">{{ strings.pillars.statusVision }}</span>
+    </div>
+    <div class="pillars">
+      {% for p in offer.pillars %}
+      {% set s = strings.pillars[p.id] %}
+      <article class="pillar">
+        <p class="pillar-n">0{{ loop.index }}</p>
+        <h3 class="d3">{{ s.title }}</h3>
+        <p class="pillar-status">
+          {% if p.status == "now" %}<span class="chip chip-now">{{ strings.pillars.statusNow }}</span>
+          {% elif p.status == "foundation" %}<span class="chip chip-found">{{ strings.pillars.statusFoundation }}</span>
+          {% elif p.status == "development" %}<span class="chip chip-dev">{{ strings.pillars.statusDevelopment }}</span>
+          {% else %}<span class="chip chip-vision">{{ strings.pillars.statusVision }}</span>{% endif %}
+        </p>
+        <p>{{ s.body }}</p>
+        {% if s.note %}<p class="pillar-note">{{ s.note }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
 {# ══ 6 · PROCESS ══ #}
-<section class="sec">
+<section class="sec studio-process">
   <div class="wide">
     <div class="sec-head edge">
       <p class="label">{{ strings.process.label }}</p>
@@ -222,30 +262,6 @@ schemaEnabled: true
       {% endfor %}
     </div>
   </div>
-</section>
-
-{# ══ 7 · SELECTED WORK ══ #}
-<section class="sec" id="work">
-  <div class="wide">
-    <div class="sec-head edge sec-head-split">
-      <div class="u-measure">
-        <p class="label">{{ strings.work.label }}</p>
-        <h2 class="d2">{{ strings.work.heading }}</h2>
-        <p class="lead u-lead-gap">{{ strings.work.lead }}</p>
-      </div>
-      <button class="showcase-btn" type="button" data-showcase-toggle
-              aria-label="{{ strings.work.pauseMotion }}"
-              data-label-play="{{ strings.work.playMotion }}"
-              data-label-pause="{{ strings.work.pauseMotion }}">
-        <svg class="mi-pause" width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
-          <rect x="3" y="2" width="3.2" height="11" rx="1.1" fill="currentColor"/>
-          <rect x="8.8" y="2" width="3.2" height="11" rx="1.1" fill="currentColor"/></svg>
-        <svg class="mi-play" width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
-          <path d="M4 2.6 12.4 7.5 4 12.4Z" fill="currentColor"/></svg>
-      </button>
-    </div>
-  </div>
-  {% include "components/showcase.njk" %}
 </section>
 
 {# ══ CAPABILITY BAND ══ #}
@@ -274,15 +290,28 @@ schemaEnabled: true
       <div class="rm-step"><p class="rm-v">V13</p><p class="rm-t">{{ strings.roadmap.v13 }}</p><p class="rm-s">{{ strings.roadmap.v13b }}</p></div>
       <div class="rm-step"><p class="rm-v">V14</p><p class="rm-t">{{ strings.roadmap.v14 }}</p><p class="rm-s">{{ strings.roadmap.v14b }}</p></div>
     </div>
+    <aside class="roadmap-band" aria-label="{{ strings.offer.futureName }}">
+      <span class="chip chip-dev">{{ strings.offer.futureStatus }}</span>
+      <div>
+        <p class="roadmap-band-name">{{ strings.offer.futureName }}</p>
+        <p class="xs">{{ strings.offer.futureBody }} {{ strings.offer.futureNote }}</p>
+      </div>
+    </aside>
   </div>
 </section>
 
 {# ══ 9 · TRUST AND OWNERSHIP ══ #}
-<section class="sec">
+<section class="sec studio-trust" id="ownership">
   <div class="wide">
-    <div class="sec-head edge">
-      <p class="label">{{ strings.trust.label }}</p>
-      <h2 class="d2">{{ strings.trust.heading }}</h2>
+    <div class="studio-trust-intro">
+      <div class="sec-head edge">
+        <p class="label">{{ strings.trust.label }}</p>
+        <h2 class="d2">{{ strings.trust.heading }}</h2>
+      </div>
+      <picture class="studio-trust-art" aria-hidden="true">
+        <source type="image/avif" srcset="/assets/atmosphere/design-studio-small.avif 800w, /assets/atmosphere/design-studio.avif 1600w" sizes="(max-width: 780px) 90vw, 52vw">
+        <img src="/assets/atmosphere/design-studio.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low">
+      </picture>
     </div>
     <div class="trust">
       {% for n in [1,2,3,4,5,6] %}
@@ -392,7 +421,7 @@ schemaEnabled: true
         </div>
         <p class="xs" id="briefSubmitNote">{{ strings.brief.submitNote }}</p>
       </div>
-      <p class="brief-privacy">{{ strings.brief.privacy }} <a href="{{ (loc | absPageUrl(domains, 'privacy')) or (loc.buildPath ~ 'privacy/') }}">{{ strings.footer.privacy }}</a></p>
+      <p class="brief-privacy">{{ strings.brief.privacy }} <a href="{{ (loc | absPageUrl(domains, 'privacy')) if build.indexable else (loc.buildPath ~ 'privacy/') }}">{{ strings.footer.privacy }}</a></p>
     </form>
     <div class="alt">
       {% set wa2 = site.whatsapp | waLink(strings.contact.waPrefill) %}

@@ -4,6 +4,7 @@
 export default {
   currency: "ILS",
   // ── Published services ───────────────────────────────────────────────
+  basic: { id: "basic", status: "now", public: true, priceApproved: true, from: 1990, includes: ["pages", "design", "seo"] },
   entry: {
     id: "focused", status: "now", public: true, priceApproved: true,
     from: 4900,
