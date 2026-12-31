@@ -277,7 +277,9 @@
     "seo": "Bases de SEO y AEO",
     "seoNote": "Schema, hreflang y jerarquía de títulos integrados durante la construcción.",
     "code": "Código limpio y portátil",
-    "codeNote": "HTML, CSS y JavaScript puros. Sin maquetador ni dependencia del proveedor."
+    "codeNote": "HTML, CSS y JavaScript puros. Sin maquetador ni dependencia del proveedor.",
+    "prev": "Capacidad anterior",
+    "next": "Capacidad siguiente"
   },
   "privacyPage": {
     "metaTitle": "Política de privacidad — ZOHAR AI",
@@ -375,10 +377,12 @@
       "name": "Sistemas y apps",
       "title": "Gestión empresarial sin complicaciones",
       "body": "Interfaces de gestión, seguimiento de consultas y flujos a medida.",
-      "imageAlt": "Captura del concepto ZOHAR CRM",
-      "actionLabel": "Estado de una consulta de ejemplo",
-      "statusNew": "Nueva",
-      "statusDone": "Atendida"
+      "imageAlt": "Interfaz de ZOHAR Sales",
+      "actionLabel": "Pantalla del sistema",
+      "statusNew": "Vista general",
+      "statusDone": "Nuevo contacto",
+      "screenLabel": "Pantallas reales del sistema",
+      "proof": "Interfaz desplegada de ZOHAR Sales, sin datos de clientes."
     }
   }
 }

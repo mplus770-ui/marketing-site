@@ -277,7 +277,9 @@
     "seo": "أسس SEO وAEO",
     "seoNote": "Schema وhreflang وهيكل العناوين تُبنى منذ البداية.",
     "code": "كود نظيف وقابل للنقل",
-    "codeNote": "HTML وCSS وJavaScript من دون منشئ صفحات أو ارتباط بمنصة."
+    "codeNote": "HTML وCSS وJavaScript من دون منشئ صفحات أو ارتباط بمنصة.",
+    "prev": "الإمكانية السابقة",
+    "next": "الإمكانية التالية"
   },
   "privacyPage": {
     "metaTitle": "سياسة الخصوصية — ZOHAR AI",
@@ -375,10 +377,12 @@
       "name": "أنظمة وتطبيقات",
       "title": "إدارة أعمال دون تعقيد",
       "body": "واجهات إدارة ومتابعة الطلبات وعمليات مخصصة للأعمال.",
-      "imageAlt": "لقطة من النموذج التوضيحي ZOHAR CRM",
-      "actionLabel": "حالة طلب تجريبي",
-      "statusNew": "جديد",
-      "statusDone": "تمت المعالجة"
+      "imageAlt": "واجهة ZOHAR Sales",
+      "actionLabel": "شاشة النظام",
+      "statusNew": "نظرة عامة",
+      "statusDone": "عميل محتمل جديد",
+      "screenLabel": "شاشات النظام الفعلية",
+      "proof": "واجهة ZOHAR Sales المنشورة للاستخدام، دون بيانات العملاء."
     }
   }
 }

@@ -446,3 +446,10 @@ html[lang=ru] .studio-copy h1,html[lang=fr] .studio-copy h1 {font-size:clamp(2.4
   .studio-trust-intro{grid-template-columns:1fr;gap:20px}
   .studio-trust-art{aspect-ratio:16/10;border-radius:16px}
 }
+
+/* Actual ZOHAR Sales interface captures; preserve device aspect and legibility. */
+.experience-shot img[hidden]{display:none!important}
+.experience-screen[data-mode=mobile] .experience-shot[data-experience-shot="system"]{width:min(88%,300px)}
+.experience-shot[data-experience-shot="system"] .exp-mobile{aspect-ratio:390/844;object-fit:contain;background:#f4f7f8}
+.experience-shot[data-experience-shot="system"] .exp-desktop{object-fit:contain;background:#f4f7f8}
+.exp-demo .exp-proof{font-size:.77rem;line-height:1.5;color:#a5c3b3;margin:10px 0 0}

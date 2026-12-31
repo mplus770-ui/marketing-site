@@ -23,7 +23,12 @@
             <div class="experience-chrome"><span aria-hidden="true"><i></i><i></i><i></i></span><span>{{ strings.experience[k].name }}</span><span aria-hidden="true">↗</span></div>
             {% if k == "web" %}
             <img class="exp-desktop" src="/assets/work/sadafronia-experience-vineyard-card.avif" srcset="/assets/work/sadafronia-experience-vineyard-card.avif 800w, /assets/work/sadafronia-experience-vineyard-card@2x.avif 1280w" sizes="(max-width: 850px) 90vw, 55vw" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="800" height="500">
-            <img class="exp-mobile" src="/assets/work/sadafronia-atelier2027-phone.avif" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="374" height="844">
+            <img class="exp-mobile" src="/assets/work/sadafronia-vineyard-glass-phone.avif" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="374" height="844">
+            {% elif k == "system" %}
+            {% for v in ["overview","form"] %}
+            <img class="exp-desktop" data-exp-system-view="{{ v }}" {% if not loop.first %}hidden{% endif %} src="/assets/work/zohar-sales-{{ v }}-desktop.avif" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="1280" height="800">
+            <img class="exp-mobile" data-exp-system-view="{{ v }}" {% if not loop.first %}hidden{% endif %} src="/assets/work/zohar-sales-{{ v }}-phone.avif" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="390" height="844">
+            {% endfor %}
             {% else %}
             <img class="exp-desktop" src="/assets/work/{{ slug }}-card.avif" srcset="/assets/work/{{ slug }}-card.avif 800w, /assets/work/{{ slug }}-card@2x.avif 1600w" sizes="(max-width: 850px) 90vw, 55vw" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="1600" height="1000">
             <img class="exp-mobile" src="/assets/work/{{ slug }}-mobile.avif" srcset="/assets/work/{{ slug }}-mobile.avif 480w, /assets/work/{{ slug }}-mobile@2x.avif 960w" sizes="(max-width: 850px) 45vw, 225px" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="500" height="900">
@@ -41,7 +46,7 @@
             <h3>{{ strings.experience[k].title }}</h3>
             <p>{{ strings.experience[k].body }}</p>
             <div class="exp-demo">
-              <span class="exp-demo-label">{{ strings.experience.demo }}</span>
+              <span class="exp-demo-label">{{ strings.experience.system.screenLabel if k == "system" else strings.experience.demo }}</span>
               {% if k == "web" %}
               <div class="exp-action-row"><span>{{ strings.experience.web.actionLabel }}</span><button type="button" data-demo-theme aria-label="{{ strings.experience.web.actionLabel }}" aria-pressed="false"><i></i><i></i><i></i></button></div>
               {% elif k == "store" %}
@@ -49,6 +54,7 @@
               <div class="exp-action-row exp-total"><span>{{ strings.experience.total }}</span><output data-demo-total dir="ltr" aria-live="polite">₪149</output></div>
               {% else %}
               <div class="exp-action-row"><span>{{ strings.experience.system.actionLabel }}</span><button type="button" data-demo-status data-new="{{ strings.experience.system.statusNew }}" data-done="{{ strings.experience.system.statusDone }}" aria-pressed="false">{{ strings.experience.system.statusNew }}</button></div>
+              <p class="exp-proof">{{ strings.experience.system.proof }}</p>
               {% endif %}
             </div>
           </div>

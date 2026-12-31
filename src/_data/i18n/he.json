@@ -277,7 +277,9 @@
     "seo": "תשתית SEO ו־AEO",
     "seoNote": "סכמה, hreflang ומבנה כותרות — נכתבים בבנייה, לא מולבשים אחר כך.",
     "code": "קוד נקי ובר־העברה",
-    "codeNote": "HTML, CSS ו־JavaScript רגילים. בלי בונה עמודים ובלי נעילה לספק."
+    "codeNote": "HTML, CSS ו־JavaScript רגילים. בלי בונה עמודים ובלי נעילה לספק.",
+    "prev": "היכולת הקודמת",
+    "next": "היכולת הבאה"
   },
   "privacyPage": {
     "metaTitle": "מדיניות פרטיות — ZOHAR AI",
@@ -375,10 +377,12 @@
       "name": "מערכות ואפליקציות",
       "title": "ניהול עסק בלי סיבוך",
       "body": "ממשקי ניהול, מעקב אחר פניות ותהליכים עסקיים מותאמים.",
-      "imageAlt": "צילום מסך של הדגמת ZOHAR CRM",
-      "actionLabel": "סטטוס פנייה לדוגמה",
-      "statusNew": "חדש",
-      "statusDone": "טופל"
+      "imageAlt": "מסך מתוך ZOHAR Sales",
+      "actionLabel": "מסך במערכת",
+      "statusNew": "סקירה כללית",
+      "statusDone": "פתיחת ליד",
+      "screenLabel": "מסכי המערכת בפועל",
+      "proof": "הממשק של ZOHAR Sales שנבנה ופרוס לשימוש. התצוגה נטולת נתוני לקוחות."
     }
   }
 }

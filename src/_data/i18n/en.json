@@ -277,7 +277,9 @@
     "seo": "Foundational SEO and AEO",
     "seoNote": "Schema, hreflang and heading structure, written at build time rather than bolted on.",
     "code": "Clean, portable code",
-    "codeNote": "Plain HTML, CSS and JavaScript. No page builder, no vendor lock-in."
+    "codeNote": "Plain HTML, CSS and JavaScript. No page builder, no vendor lock-in.",
+    "prev": "Previous capability",
+    "next": "Next capability"
   },
   "privacyPage": {
     "metaTitle": "Privacy policy — ZOHAR AI",
@@ -375,10 +377,12 @@
       "name": "Systems & apps",
       "title": "Business management, simplified",
       "body": "Management interfaces, lead tracking and custom business workflows.",
-      "imageAlt": "ZOHAR CRM concept screenshot",
-      "actionLabel": "Sample enquiry status",
-      "statusNew": "New",
-      "statusDone": "Handled"
+      "imageAlt": "ZOHAR Sales interface",
+      "actionLabel": "System screen",
+      "statusNew": "Overview",
+      "statusDone": "New lead",
+      "screenLabel": "Actual system screens",
+      "proof": "The deployed ZOHAR Sales interface, shown without customer records."
     }
   }
 }

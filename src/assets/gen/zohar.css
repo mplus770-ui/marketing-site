@@ -1067,65 +1067,30 @@ body{font-family:var(--font-body),"Assistant Fallback";background:var(--z-canvas
   .showcase-btn{display:none}
 }
 
-/* ══ CAPABILITY RIBBON ═════════════════════════════════════════════════════
-   Same seamless-loop principle as the work showcase, deliberately a different
-   register: smaller fragments, varied shape and vertical offset, a slower
-   pass, and the opposite direction so the page never reads as two identical
-   rails stacked on each other. */
-.cap{position:relative;overflow:hidden;padding-block:24px 36px;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
-  mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-.cap-track{display:flex;inline-size:max-content;gap:18px;margin:0;padding:0;list-style:none;
-  animation:capRun 72s linear infinite;will-change:transform;
-  backface-visibility:hidden;transform:translate3d(0,0,0)}
-[dir="rtl"] .cap-track{animation-name:capRunRtl}
-.cap-group{display:block}
-.cap-list{display:flex;align-items:center;gap:18px;margin:0;padding:0;list-style:none}
-.cap-item{flex:0 0 auto}
-/* opposite direction to the work rail */
-@keyframes capRun{from{transform:translate3d(calc(-50% - 9px),0,0)}to{transform:translate3d(0,0,0)}}
-@keyframes capRunRtl{from{transform:translate3d(calc(50% + 9px),0,0)}to{transform:translate3d(0,0,0)}}
-.cap:hover .cap-track,.cap:focus-within .cap-track,
-.cap[data-paused="1"] .cap-track,
-.cap[data-interacting="1"] .cap-track{animation-play-state:paused}
-
-.cap-frame{margin:0;position:relative;border:1px solid var(--z-gold-border-soft);border-radius:14px;
-  overflow:hidden;background:var(--z-ivory);box-shadow:0 18px 45px var(--z-shadow-deep)}
-.cap-frame picture{display:block;inline-size:100%;block-size:100%}
-.cap-multilingual .cap-frame img{object-fit:contain}
-.cap-frame img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
-.cap-wide .cap-frame{inline-size:340px;aspect-ratio:4/3}
-.cap-tall .cap-frame{inline-size:212px;aspect-ratio:3/4}
-/* the depth cue: alternating items sit slightly higher and slightly back */
-.cap-lift{transform:translateY(-16px) scale(.94)}
-.cap-cap{position:absolute;inset-inline:0;inset-block-end:0;padding:22px 13px 11px;
-  font-size:var(--fs-xs);color:var(--z-text);line-height:1.35;
-  background:linear-gradient(to top,rgba(4,21,15,.92),rgba(4,21,15,.72) 55%,transparent)}
-.cap-frame::after{content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:1px;
-  background:linear-gradient(to right,rgba(52,227,155,.55),rgba(52,227,155,0))}
-
-.cap-note .cap-frame-note{inline-size:296px;aspect-ratio:4/3;display:flex;flex-direction:column;
-  justify-content:center;gap:9px;padding:20px 22px;background:var(--z-surface-2);
-  border-style:dashed}
-.cap-note-title{font-family:var(--font-display);font-size:1.0625rem;font-weight:600;color:var(--z-text-hi);word-spacing:var(--ws-display)}
-.cap-note-body{font-size:var(--fs-xs);color:var(--z-text-mute);line-height:1.6}
-
-@media(max-width:860px){
-  .cap{overflow:hidden;padding-block:20px;
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
-    mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
-  .cap-track{inline-size:max-content;animation-duration:48s}
-  .cap-lift{transform:translateY(-10px) scale(.96)}
-  .cap-wide .cap-frame{inline-size:230px}
-  .cap-tall .cap-frame{inline-size:154px}
-  .cap-note .cap-frame-note{inline-size:220px}
-}
-@media(prefers-reduced-motion:reduce){
-  .cap-track{animation:none!important}
-  .cap{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
-  [data-rail-clone]{display:none}
-  .cap-lift{transform:none}
-}
+/* Capability orbit: matching dimensions, quiet perspective and full captions. */
+.cap{--cap-w:340px;--cap-h:285px;position:relative;overflow:hidden;padding-block:14px 24px}
+.cap-track{position:relative;display:flex;align-items:center;gap:16px;margin:0;padding:16px 12px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.cap-item{flex:0 0 var(--cap-w);width:var(--cap-w);height:var(--cap-h);scroll-snap-align:center}
+.cap-frame{margin:0;display:flex;flex-direction:column;width:100%;height:100%;border:1px solid var(--z-gold-border-soft);border-radius:18px;overflow:hidden;background:var(--z-surface-2);box-shadow:0 15px 35px var(--z-shadow-deep)}
+.cap-media{flex:1 1 auto;min-height:0;overflow:hidden;background:#091813}
+.cap-media img{width:100%;height:100%;display:block;object-fit:contain;object-position:center}
+.cap-cap{display:flex;align-items:center;min-height:63px;padding:12px 16px;font-size:clamp(.84rem,1.2vw,1rem);font-weight:650;color:var(--z-text-hi);line-height:1.35}
+.cap-note .cap-frame-note{justify-content:center;gap:12px;padding:24px;border-style:dashed;background:linear-gradient(145deg,#173c2e,#0e241c)}
+.cap-note-title{font-family:var(--font-display);font-size:clamp(1.0rem,2vw,1.35rem);font-weight:650;color:var(--z-text-hi);word-spacing:var(--ws-display)}
+.cap-note-body{font-size:clamp(.78rem,1.25vw,1rem);color:var(--z-text-mute);line-height:1.6}
+.cap-controls{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px auto 0}
+.cap-controls[hidden]{display:none}
+.cap-controls button{border:1px solid #9bd8b65e;background:#0d271e;color:#d1f8df;min-height:44px;border-radius:100px;cursor:pointer}
+.cap-arrow{width:44px;padding:0;font-size:1.7rem;line-height:1}
+[dir=rtl] .cap-arrow span{display:inline-block;transform:scaleX(-1)}
+.cap-toggle{font-size:.83rem;padding:9px 16px}
+.cap-index{font-size:.85rem;color:var(--z-text-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap[data-enhanced] .cap-track{display:block;height:calc(var(--cap-h) + 58px);overflow:hidden;padding:0;perspective:1200px;perspective-origin:50% 48%;touch-action:pan-y;scroll-snap-type:none;cursor:grab}
+.cap[data-enhanced] .cap-item{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);backface-visibility:hidden;cursor:pointer}
+.cap[data-enhanced] .cap-item[data-front] .cap-frame{border-color:#8fdcbc85;box-shadow:0 18px 48px #0007,0 0 26px #30bb8a24}
+.cap[data-enhanced][data-dragging] .cap-track{cursor:grabbing}
+@media(max-width:860px){.cap{--cap-w:min(340px,60vw);--cap-h:clamp(218px,65vw,285px);padding-block:8px 20px}.cap-cap{min-height:64px;padding:9px 12px}.cap-note .cap-frame-note{padding:16px}.cap[data-enhanced] .cap-track{height:calc(var(--cap-h) + 52px);perspective:850px}.cap-controls{gap:7px}.cap-toggle{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.cap[data-enhanced] .cap-item{transition:none}}
 
 /* ══ UTILITIES ═════════════════════════════════════════════════════════════
    These exist because the production Content-Security-Policy sets
@@ -1621,6 +1586,13 @@ html[lang=ru] .studio-copy h1,html[lang=fr] .studio-copy h1 {font-size:clamp(2.4
   .studio-trust-intro{grid-template-columns:1fr;gap:20px}
   .studio-trust-art{aspect-ratio:16/10;border-radius:16px}
 }
+
+/* Actual ZOHAR Sales interface captures; preserve device aspect and legibility. */
+.experience-shot img[hidden]{display:none!important}
+.experience-screen[data-mode=mobile] .experience-shot[data-experience-shot="system"]{width:min(88%,300px)}
+.experience-shot[data-experience-shot="system"] .exp-mobile{aspect-ratio:390/844;object-fit:contain;background:#f4f7f8}
+.experience-shot[data-experience-shot="system"] .exp-desktop{object-fit:contain;background:#f4f7f8}
+.exp-demo .exp-proof{font-size:.77rem;line-height:1.5;color:#a5c3b3;margin:10px 0 0}
 
 /* generated: per-project focal crops */
 .focal-sadafronia{object-position:50% 12%}
