@@ -27,13 +27,9 @@ const projects = [
   {
     slug: "sadafronia", name: "SADAFRONIA", order: 1,
     own: true, verified: true, permission: true, published: true,
-    // VERIFIED via the GitHub API: this repository has Pages ENABLED
-    // (has_pages: true), and a project Pages site for a user repo resolves
-    // deterministically at https://<user>.github.io/<repo>/. That is stronger
-    // evidence than a fetch, which this environment cannot perform. It proves
-    // the destination is published; it does not prove its current content.
-    url: "https://mplus770-ui.github.io/sadafronia-website/",
-    urlVerifiedBy: "github-api:has_pages=true",
+    // Canonical public domain of the published SADAFRONIA site.
+    url: "https://sadafronia.co.il/",
+    urlVerifiedBy: "public-site:canonical",
     external: true,
     category: { he: "מותג היין, האירוח והאקדמיה שלנו", en: "Our wine, hospitality and academy brand", fr: "Notre marque de vin, d’hospitalité et d’académie" },
     description: {

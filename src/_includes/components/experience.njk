@@ -1,5 +1,5 @@
 <section class="sec experience" id="experience" data-experience>
-  <div class="wide">
+  <div id="experience-system" class="wide">
     <header class="sec-head">
       <h2 class="d2">{{ strings.experience.heading }}</h2>
       <p class="lead">{{ strings.experience.lead }}</p>
@@ -19,7 +19,7 @@
           <div class="experience-screen-back" aria-hidden="true"></div>
           {% for k in ["web","store","system"] %}
           {% set slug = "sadafronia" if k == "web" else ("urban-fashion-store" if k == "store" else "zohar-crm") %}
-          <div class="experience-shot" data-experience-shot="{{ k }}" {% if not loop.first %}hidden{% endif %}>
+          {% if k != "system" %}<a class="experience-shot experience-link" href="{% if k == "web" %}https://sadafronia.co.il/{% else %}https://theme389-urban-fashion.myshopify.com/{% endif %}" target="_blank" rel="noopener noreferrer" data-experience-shot="{{ k }}"{% else %}<div class="experience-shot" data-experience-shot="{{ k }}"{% endif %} {% if not loop.first %}hidden{% endif %}>
             <div class="experience-chrome"><span aria-hidden="true"><i></i><i></i><i></i></span><span>{{ strings.experience[k].name }}</span><span aria-hidden="true">↗</span></div>
             {% if k == "web" %}
             <img class="exp-desktop" src="/assets/work/sadafronia-experience-vineyard-card.avif" srcset="/assets/work/sadafronia-experience-vineyard-card.avif 800w, /assets/work/sadafronia-experience-vineyard-card@2x.avif 1280w" sizes="(max-width: 850px) 90vw, 55vw" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="800" height="500">
@@ -33,7 +33,7 @@
             <img class="exp-desktop" src="/assets/work/{{ slug }}-card.avif" srcset="/assets/work/{{ slug }}-card.avif 800w, /assets/work/{{ slug }}-card@2x.avif 1600w" sizes="(max-width: 850px) 90vw, 55vw" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="1600" height="1000">
             <img class="exp-mobile" src="/assets/work/{{ slug }}-mobile.avif" srcset="/assets/work/{{ slug }}-mobile.avif 480w, /assets/work/{{ slug }}-mobile@2x.avif 960w" sizes="(max-width: 850px) 45vw, 225px" alt="{{ strings.experience[k].imageAlt }}" loading="lazy" decoding="async" width="500" height="900">
             {% endif %}
-          </div>
+          {% if k != "system" %}</a>{% else %}</div>{% endif %}
           {% endfor %}
         </div>
         <div class="experience-side">

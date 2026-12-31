@@ -2,20 +2,22 @@
 <div class="cap" data-cap-carousel role="region" aria-label="{{ strings.cap.heading }}">
   <ul class="cap-track" data-cap-stage tabindex="0">
     {% for f in [
-      {id:"responsive", asset:"/assets/work/sadafronia-vineyard-card.avif"},
-      {id:"sales", asset:"/assets/work/zohar-sales-overview-desktop.avif"},
-      {id:"rtl", asset:"/assets/capability/rtl.avif"},
-      {id:"editorial", asset:"/assets/work/yayin-issue01-reader-card.avif"},
-      {id:"commerce", asset:"/assets/capability/commerce.avif"},
-      {id:"multilingual", asset:"/assets/capability/multilingual-complete.webp"},
-      {id:"conversion", asset:"/assets/capability/conversion.avif"},
-      {id:"crm", asset:"/assets/work/zohar-crm-card@2x.avif"}
+      {id:"responsive", url:"https://sadafronia.co.il/", asset:"/assets/work/sadafronia-vineyard-card.avif"},
+      {id:"sales", url:"#experience-system", asset:"/assets/work/zohar-sales-overview-desktop.avif"},
+      {id:"rtl", url:"#work", asset:"/assets/capability/rtl.avif"},
+      {id:"editorial", url:"https://mplus770-ui.github.io/yayin-magazine-v01/", asset:"/assets/work/yayin-issue01-reader-card.avif"},
+      {id:"commerce", url:"https://sadafronia.co.il/", asset:"/assets/capability/commerce.avif"},
+      {id:"multilingual", url:"#method", asset:"/assets/capability/multilingual-complete.webp"},
+      {id:"conversion", url:"#brief", asset:"/assets/capability/conversion.avif"},
+      {id:"crm", url:"#crm-offer", asset:"/assets/work/zohar-crm-card@2x.avif"}
     ] %}
     <li class="cap-item cap-{{ f.id }}">
+      <a class="cap-link" href="{{ f.url }}" {% if f.url.startsWith("https:") %}target="_blank" rel="noopener noreferrer"{% endif %} draggable="false">
       <figure class="cap-frame">
         <div class="cap-media"><img src="{{ f.asset }}" alt="{{ strings.cap[f.id] }}" loading="lazy" fetchpriority="low" decoding="async"></div>
         <figcaption class="cap-cap">{{ strings.cap[f.id] }}</figcaption>
       </figure>
+      </a>
     </li>
     {% endfor %}
     {% for t in [{k:"seo"}, {k:"code"}] %}

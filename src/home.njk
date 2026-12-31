@@ -49,27 +49,28 @@ schemaEnabled: true
         <div class="studio-orbit studio-orbit-a"></div><div class="studio-orbit studio-orbit-b"></div>
         <div class="studio-flares"></div>
         {% set heroProjects = [
-          {id:"sadafronia", name:"Sadafronia", desktop:"sadafronia-vineyard", phone:"sadafronia-vineyard-glass-phone.avif", highWidth:1280},
-          {id:"better-world", name:"Better World", desktop:"better-world", phone:"better-world-full-phone.avif", highWidth:1600},
-          {id:"urban-fashion-store", name:"Urban Fashion", desktop:"urban-fashion-store", phone:"urban-fashion-portrait-preview.avif", highWidth:1600},
-          {id:"zohar-sales", name:"ZOHAR Sales", screen:"zohar-sales-overview-desktop.avif", phone:"zohar-sales-overview-phone.avif"},
-          {id:"yayin", name:"YAYIN", desktop:"yayin-issue01-reader", phone:"yayin-issue01-reader-phone.avif", highWidth:1600}
+          {id:"sadafronia", url:"https://sadafronia.co.il/", name:"Sadafronia", desktop:"sadafronia-vineyard", phone:"sadafronia-vineyard-glass-phone.avif", highWidth:1280},
+          {id:"better-world", url:"https://www.alefbetcontent.com/", name:"Better World", desktop:"better-world", phone:"better-world-full-phone.avif", highWidth:1600},
+          {id:"urban-fashion-store", url:"https://theme389-urban-fashion.myshopify.com/", name:"Urban Fashion", desktop:"urban-fashion-store", phone:"urban-fashion-portrait-preview.avif", highWidth:1600},
+          {id:"zohar-sales", url:"#experience-system", name:"ZOHAR Sales", screen:"zohar-sales-overview-desktop.avif", phone:"zohar-sales-overview-phone.avif"},
+          {id:"yayin", url:"https://mplus770-ui.github.io/yayin-magazine-v01/", name:"YAYIN", desktop:"yayin-issue01-reader", phone:"yayin-issue01-reader-phone.avif", highWidth:1600}
         ] %}
         <div class="studio-float">
           {% for project in heroProjects %}
-          <div class="studio-device studio-orbital-card" data-orbit-card="{{ project.id }}" data-orbit-slot="{{ loop.index0 }}" style="--studio-angle:{{ loop.index0 * 360 / (heroProjects | length) }}deg">
+          <a class="studio-device studio-orbital-card" href="{{ project.url }}" {% if project.id != "zohar-sales" %}target="_blank" rel="noopener noreferrer"{% endif %} tabindex="-1" draggable="false" data-project-name="{{ project.name }}" data-orbit-card="{{ project.id }}" data-orbit-slot="{{ loop.index0 }}" style="--studio-angle:{{ loop.index0 * 360 / (heroProjects | length) }}deg">
             <img src="/assets/work/{{ project.screen or (project.desktop + "-card.avif") }}"{% if not project.screen %} srcset="/assets/work/{{ project.desktop }}-card.avif 800w, /assets/work/{{ project.desktop }}-card@2x.avif {{ project.highWidth }}w" sizes="(max-width: 480px) 72vw, (max-width: 900px) 72vw, 42vw"{% endif %} alt="" width="800" height="500" decoding="async" fetchpriority="{% if loop.first %}high{% else %}low{% endif %}">
-          </div>
+          </a>
           {% endfor %}
-          <div class="studio-phone" data-hero-screens data-scene="0"><div class="studio-screen-stack">
+          <a class="studio-phone" href="{{ heroProjects[0].url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false" data-hero-screens data-scene="0"><div class="studio-screen-stack">
             {% for project in heroProjects %}
             <img {% if loop.first %}src{% else %}data-src{% endif %}="/assets/work/{{ project.phone }}" alt="" width="374" height="844" decoding="async" fetchpriority="low">
             {% endfor %}
-          </div></div>
+          </div></a>
         </div>
       </div>
       <figcaption>
         {{ strings.hero.demoCaption }}
+        <a class="studio-visit" data-hero-visit href="{{ heroProjects[0].url }}" target="_blank" rel="noopener noreferrer" data-external-label="{{ strings.work.visit }}" data-internal-label="{{ strings.work.visitInternal }}">{{ strings.work.visit }} · {{ heroProjects[0].name }}</a>
         <span class="studio-orbit-select" data-orbit-select hidden>
           {% for project in heroProjects %}
           <button type="button" data-hero-select="{{ loop.index0 }}" aria-label="{{ project.name }}" title="{{ project.name }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"></button>
