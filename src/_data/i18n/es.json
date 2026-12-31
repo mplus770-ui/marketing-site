@@ -279,7 +279,9 @@
     "code": "Código limpio y portátil",
     "codeNote": "HTML, CSS y JavaScript puros. Sin maquetador ni dependencia del proveedor.",
     "prev": "Capacidad anterior",
-    "next": "Capacidad siguiente"
+    "next": "Capacidad siguiente",
+    "sales": "ZOHAR Sales — sistema de gestión",
+    "crm": "ZOHAR CRM — demostración de interfaz"
   },
   "privacyPage": {
     "metaTitle": "Política de privacidad — ZOHAR AI",

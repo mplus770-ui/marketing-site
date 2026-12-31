@@ -52,13 +52,13 @@ schemaEnabled: true
           {id:"sadafronia", name:"Sadafronia", desktop:"sadafronia-vineyard", phone:"sadafronia-vineyard-glass-phone.avif", highWidth:1280},
           {id:"better-world", name:"Better World", desktop:"better-world", phone:"better-world-full-phone.avif", highWidth:1600},
           {id:"urban-fashion-store", name:"Urban Fashion", desktop:"urban-fashion-store", phone:"urban-fashion-portrait-preview.avif", highWidth:1600},
-          {id:"zohar-crm", name:"ZOHAR", desktop:"zohar-crm", phone:"zohar-crm-portrait-preview.avif", highWidth:1600},
+          {id:"zohar-sales", name:"ZOHAR Sales", screen:"zohar-sales-overview-desktop.avif", phone:"zohar-sales-overview-phone.avif"},
           {id:"yayin", name:"YAYIN", desktop:"yayin-issue01-reader", phone:"yayin-issue01-reader-phone.avif", highWidth:1600}
         ] %}
         <div class="studio-float">
           {% for project in heroProjects %}
           <div class="studio-device studio-orbital-card" data-orbit-card="{{ project.id }}" data-orbit-slot="{{ loop.index0 }}" style="--studio-angle:{{ loop.index0 * 360 / (heroProjects | length) }}deg">
-            <img src="/assets/work/{{ project.desktop }}-card.avif" srcset="/assets/work/{{ project.desktop }}-card.avif 800w, /assets/work/{{ project.desktop }}-card@2x.avif {{ project.highWidth }}w" sizes="(max-width: 480px) 72vw, (max-width: 900px) 72vw, 42vw" alt="" width="800" height="500" decoding="async" fetchpriority="{% if loop.first %}high{% else %}low{% endif %}">
+            <img src="/assets/work/{{ project.screen or (project.desktop + "-card.avif") }}"{% if not project.screen %} srcset="/assets/work/{{ project.desktop }}-card.avif 800w, /assets/work/{{ project.desktop }}-card@2x.avif {{ project.highWidth }}w" sizes="(max-width: 480px) 72vw, (max-width: 900px) 72vw, 42vw"{% endif %} alt="" width="800" height="500" decoding="async" fetchpriority="{% if loop.first %}high{% else %}low{% endif %}">
           </div>
           {% endfor %}
           <div class="studio-phone" data-hero-screens data-scene="0"><div class="studio-screen-stack">

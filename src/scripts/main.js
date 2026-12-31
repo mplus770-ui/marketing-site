@@ -527,7 +527,8 @@
       capCards.forEach(function(card,i){
         var angle=(i-pos)*2*Math.PI/capCards.length*capDir;
         var cos=Math.cos(angle),sin=Math.sin(angle),back=1-cos;
-        var x=sin*capWidth*1.42,z=-back*capWidth*.65,y=back*capWidth*.07;
+        var spacing=Math.sin(Math.PI/4)/Math.sin(2*Math.PI/capCards.length);
+        var x=sin*capWidth*1.42*spacing,z=-back*capWidth*.65*spacing,y=back*capWidth*.07;
         var scale=.98+Math.max(0,cos)*.045;
         card.style.transform="translate(-50%,-50%) translate3d("+x+"px,"+y+"px,"+z+"px) rotateY("+(-sin*37)+"deg) scale("+scale+")";
         card.style.zIndex=String(Math.round((cos+1)*100));
@@ -563,6 +564,7 @@
       capToggle.textContent=capPaused?capToggle.dataset.play:capToggle.dataset.pause;
       capToggle.setAttribute("aria-pressed",String(capPaused));capSchedule();
     }
+    capIndex.textContent="1 / "+capCards.length;
     capability.dataset.enhanced="";capControls.hidden=false;capSize();capToggleLabel();
     if(window.ResizeObserver)new ResizeObserver(capSize).observe(capStage);else window.addEventListener("resize",capSize);
     if(window.IntersectionObserver)new IntersectionObserver(function(entries){
